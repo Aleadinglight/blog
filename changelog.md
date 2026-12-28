@@ -1,10 +1,6 @@
-- There should be 2 sections: wanting features (features that I want to add), and the other one is change log
-- Change log should be linked to the post of how did I implemented the changes.
-- Wanted features should just be a files that can be edited easily.
-- Should be able to highlights all the new changes here
+# Changelog
 
-- Image optimization
-- Group posts by series
-- Tag filtering/searching
-- Static in page search
-- xml file
+Newest first. Link each change to the post about how it was built, if there is one. Planned features are in [`TODO.md`](TODO.md).
+
+- 2026-12-28: Added a [guide for drafting posts](docs/blog-post-guide.md)
+- 2025-08-06: Added site search with Pagefind ([post](src/content/posts/adding-pagefind-search.md))
