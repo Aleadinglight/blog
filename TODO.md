@@ -11,6 +11,5 @@
 
 ## Cleanup
 
-- [ ] Rewrite the placeholder post `first-post.md`
 - [ ] Replace the placeholder hero images (`/blog-placeholder-*.jpg`)
 - [ ] Replace the Astro starter `README.md`
