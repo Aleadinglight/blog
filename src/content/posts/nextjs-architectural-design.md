@@ -159,7 +159,9 @@ The stored copy becomes outdated when someone else changes the data, and Zustand
 fetchedAt: Date.now(),
 refreshIfOld: async () => {
   if (Date.now() - get().fetchedAt < 60_000) return // fresh for 1 minute
+  const before = get().posts
   const posts = await fetchPosts() // GET /api/posts
+  if (get().posts !== before) return // changed while loading, keep the newer list
   set({ posts, fetchedAt: Date.now() })
 },
 ```
