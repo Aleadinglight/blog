@@ -72,9 +72,13 @@ The benefit here is mostly for engineers. The frontend only depends on the respo
 
 A service is a plain function that holds the business rules, such as "only authors can add a post".
 
-Suppose posts can be added in two ways, from a form on the website and from a script that imports old posts. If each one has its own copy of the rule, both copies have to be changed together.
+Suppose posts can be added in two ways, from a form on the website and from a script that imports old posts. If each one has its own copy of the rule, both copies have to be changed together. Every new way to add a post brings another copy, and nothing in the code shows that these copies belong together.
 
-**Write each rule once, away from HTTP.** The form's route and the import script both call the same function, so a change to the rule applies to both. A test can also call it without starting a web server.
+**Write each rule once, away from HTTP.** The form's route and the import script both call the same function. This helps in three ways:
+
+- A change to the rule is made once and applies everywhere a post can be added.
+- A new entry point, such as a mobile app, gets the existing rules by calling the same function.
+- A test can check the rule by calling the function directly, without starting a web server or sending a request.
 
 ```ts
 // services/posts.ts
