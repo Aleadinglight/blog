@@ -72,7 +72,7 @@ The benefit here is mostly for engineers. The frontend only depends on the respo
 
 A service is a plain function that holds the business rules, such as "only authors can add a post".
 
-Suppose posts can be added in two ways, from a form on the website and from a script that imports old posts. If each one has its own copy of the rule, both copies have to be changed together. When editors are later allowed to add posts too, it is easy to update the form and forget the script. The same editor can then add a post in one place and is refused in the other.
+Suppose posts can be added in two ways, from a form on the website and from a script that imports old posts. If each one has its own copy of the rule, both copies have to be changed together.
 
 **Write each rule once, away from HTTP.** The form's route and the import script both call the same function, so a change to the rule applies to both. A test can also call it without starting a web server.
 
