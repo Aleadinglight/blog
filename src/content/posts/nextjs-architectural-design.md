@@ -77,7 +77,7 @@ Suppose posts can be added in two ways, from a form on the website and from a sc
 **Write each rule once, away from HTTP.** The form's route and the import script both call the same function. This helps in three ways:
 
 - A change to the rule is made once and applies everywhere a post can be added.
-- A new entry point, such as a mobile app, gets the existing rules by calling the same function.
+- A new entry point, such as a job that publishes posts on a schedule, gets the existing rules by calling the same function.
 - A test can check the rule by calling the function directly, without starting a web server or sending a request.
 
 ```ts
