@@ -150,7 +150,7 @@ export const createPostStore = (posts: Post[]) =>
   }))
 ```
 
-The first page load isn't faster, but moving between pages can be, because the next page can reuse data that is already in the store.
+An added benefit is speed when moving between pages, because the next page can reuse data that is already in the store instead of loading it again. The first page load takes the same time as before.
 
 The stored copy becomes outdated when someone else changes the data, and Zustand has no refresh setting of its own. A data-fetching library such as TanStack Query has one, called [`staleTime`](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults), which sets how long data counts as fresh:
 
