@@ -13,7 +13,7 @@ A personal blog is a place to write down what was learned, store it and read it 
 3. **Reading comfortably:** table of contents, code blocks, math, date and source link
 4. **Moving around the site:** header, mobile menu, footer
 5. **Sharing:** RSS feed, sitemap, link previews
-6. **Tracking my work:** posts-per-month chart, plus random quotes
+6. **Tracking progress:** posts-per-month chart, plus random quotes
 
 ## What each component does
 
@@ -57,7 +57,7 @@ A blog builds its reputation when people find its posts useful, come back for mo
 - **The sitemap** lists the site's pages for search engines.
 - **Link previews** use [Open Graph](https://ogp.me/) tags, which give chat apps and social networks the title, description and image of a page.
 
-### 6. Tracking my work
+### 6. Tracking progress
 
 Statistics make trends visible that are hard to notice from single posts. For now this part only gathers data, and what to do with it can be decided later. It is subject to change.
 
