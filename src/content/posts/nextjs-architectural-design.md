@@ -6,7 +6,7 @@ heroImage: '/blog-placeholder-1.jpg'
 tags: ['system-design', 'nextjs', 'database']
 ---
 
-In a small Next.js app, one file can read the request, check the rules, query the database and return the result. This is quick to write, but the same rule soon gets copied into several files, and each copy has to be changed separately. The browser has a similar problem when each component fetches and keeps its own copy of the same data. Giving each layer one job fixes both. The examples use Supabase, but the idea works with any database.
+A well-organized Next.js app often ends up with the same few layers: routes, services, repositories and a client store. None of them is a new idea. Each one is there because it solves a specific problem, such as a rule copied into several files or two components showing different versions of the same data. This post goes through what each layer is for. The examples use Supabase, but the idea works with any database.
 
 ```text
 Browser   Component
@@ -22,7 +22,7 @@ Server    1. API route        request and response
           Database
 ```
 
-Each layer only calls the one below it. The numbers are a good order to build them in, starting from the API.
+Each layer only calls the one below it. The numbers are a good order to build them in, starting from the API. Add a layer when the app has the problem it solves: a small app with few rules can query the database from the route, and state used by one component doesn't need a store.
 
 ## One job for each layer
 
@@ -129,4 +129,4 @@ export const createProjectStore = (projects: Project[]) =>
 
 This is a function that creates a store, not a single global store. A global store on the server is shared between requests, so one user's data could reach another user. The [Zustand guide for Next.js](https://zustand.docs.pmnd.rs/learn/guides/nextjs) shows how to create one store per request and pass it down with React context.
 
-The store is only a copy of the data and can be changed by the user, so the real rules stay in the service. State that a single component uses can stay in `useState`.
+The store is only a copy of the data and can be changed by the user, so the real rules stay in the service.
