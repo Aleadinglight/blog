@@ -59,7 +59,7 @@ I share my work to improve my reputation. These components make my posts easier 
 
 ### 6. Tracking my work
 
-I added a metric to track my work better, because a number shows how regularly I write.
+Statistics make trends visible that are hard to notice from single posts. For now this part only gathers data, and what to do with it can be decided later. It is subject to change.
 
 - **The posts-per-month chart** counts my posts by date and draws the result with [Chart.js](https://www.chartjs.org/).
 - **Random quotes** are a small extra on the home page, three at a time, from a file I keep. A new set is picked each time the site is built.
