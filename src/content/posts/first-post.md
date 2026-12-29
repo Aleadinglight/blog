@@ -1,87 +1,77 @@
 ---
 title: 'Essential components in a blog'
-description: 'What does a blog need to give its readers a good experience?'
+description: 'What does a blog need to be a good place to write, store and read my notes?'
 pubDate: '2025-02-05'
 heroImage: '/blog-placeholder-3.jpg'
 tags: ['blog', 'astro']
 ---
 
-This blog serves two people: the reader, who wants to find a post and read it without friction, and me, who wants to write and publish without touching the site's code every time. I didn't plan its components up front. I added them as I saw fit, and this post records what each one does, why it is there, and what went wrong along the way. The site is static and built with [Astro](https://astro.build/), which means every page is generated ahead of time and served as plain files.
+I made this blog for myself, as a place to write down what I learn, store it and read it again later. I added its components as I saw fit, and this post records what each one does and why I wanted it. The site is static and built with [Astro](https://astro.build/), which means every page is generated ahead of time and served as plain files.
 
-For the reader:
-
-1. **Finding a post:** search, tags, post cards, featured and latest lists, pagination
-2. **Reading a post:** table of contents, code blocks, math, date and source link
-3. **Moving around the site:** header, mobile menu, footer
-4. **Following and sharing:** RSS feed, sitemap, link previews
-
-For me as the creator:
-
-5. **Writing and publishing:** Markdown files, checked post details, shared layouts, automatic deploy
-6. **Seeing progress and adding character:** posts-per-month chart, random quotes
+1. **Writing and storing:** Markdown files, checked post details, shared layouts, automatic deploy
+2. **Finding a post again:** search, tags, post cards, featured and latest lists, pagination
+3. **Reading comfortably:** table of contents, code blocks, math, date and source link
+4. **Moving around the site:** header, mobile menu, footer
+5. **Sharing:** RSS feed, sitemap, link previews
+6. **Adding character:** posts-per-month chart, random quotes
 
 ## What I built and why
 
-### 1. Finding a post
+### 1. Writing and storing
 
-When I open a blog or a documentation site, I usually have a topic in mind, and I assume my readers do too. My posts are listed by date, which says nothing about the topic, so older posts become hard to reach as the list grows.
-
-**Offer a way in by topic as well as by date.**
-
-- **Search** comes first, because I expect readers to go straight to it. A static site has no server to run a query, so I used [Pagefind](https://pagefind.app/), which builds an index at build time and lets the browser search it. I put it in a pop-up on the home page. My first version closed on any click inside the pop-up, because clicks on the content also reached the background behind it. I fixed that by closing only when the background itself is clicked. The setup is in [Adding Pagefind Search to My Astro Blog](/blog/posts/adding-pagefind-search/).
-- **Tags** each get their own page listing the posts on that subject. I type them by hand, so two spellings of one topic would create two separate pages.
-- **Post cards** show the title, date, description and tags. I had copied the same markup into the home, tag and posts pages, so every design change had to be made in each of them. I moved it into one component that all three now use.
-- **Featured and latest lists** sit on the home page for readers with no topic in mind. I pick the featured posts, and the latest ones update by themselves.
-- **Pagination** splits the full list into pages of ten, which keeps each page short.
-
-### 2. Reading a post
-
-My posts mix text with code and formulas, and a reader may need only one section. Plain Markdown output gives no overview of the page, and it shows a formula as raw symbols.
-
-**Give each type of content its own presentation.**
-
-- **The table of contents** is built from the post's headings, so I never have to update it. It is a collapsed block at the top of the post, which saves space but scrolls out of view on a long page.
-- **Code blocks** use [Expressive Code](https://expressive-code.com/). Astro's built-in highlighter was fine for simple snippets, but I wanted file names, highlighted lines and better terminal output.
-- **Math** is written in LaTeX between dollar signs. [remark-math](https://github.com/remarkjs/remark-math) finds the formulas and [KaTeX](https://katex.org/) renders them during the build, so the browser doesn't need a math script. For example, `$x^2 + y^2 = z^2$` becomes $x^2 + y^2 = z^2$. The downside is that a normal dollar sign may need escaping.
-- **The date and source link** let readers judge how current a post is, and see the Markdown files behind it.
-
-The setup for code and math is in [Improving My Blog Interface With Some Cool Markdown Plugins](/blog/posts/plugins-for-blog/).
-
-### 3. Moving around the site
-
-A reader who comes from a search engine or a shared link lands directly on a post. They never see my home page, so the post itself has to show them where they are and what else is there.
-
-**Keep the same navigation on every page.** My header holds the site name, which links to the home page, and the main menu. It stays at the top while the page scrolls, at the cost of a little screen height. I added the mobile menu later: on small screens the links are hidden behind a button, because they don't fit well next to the site name. The RSS link used to be in the header too. I moved it to the footer, which leaves the menu for the pages of the site.
-
-### 4. Following and sharing
-
-My blog can't tell readers about a new post, and other programs can't tell from the page design what a page is about. Both need the same information in a format that software can read.
-
-**Publish the post details in standard formats.**
-
-- **The RSS feed** lists my posts in a file that feed readers check for updates. Readers can follow the blog without giving me an email address. In return, I can't see how many people follow it.
-- **The sitemap** lists the site's pages for search engines, so they can discover posts that few pages link to.
-- **Link preview tags** hold the title, description and image of a page. Chat apps and social networks can use these [Open Graph](https://ogp.me/) tags to show a preview card when someone shares a link.
-- **The canonical link** tells search engines the main address of a page in case it is reachable through several.
-
-I got two things wrong here, and neither was visible on the page itself:
-
-- The blog lives under `/blog/`, but the feed link in my page head and the post links inside the feed left that part out, so they pointed to pages that don't exist. I added the prefix. To check it, open the feed and follow a link from it.
-- I had a component with the preview tags and the canonical link, but my layout never used it, so no page had them. I connected it to the layout that every page shares. To check it, view the source of a post and look for `og:title`.
-
-### 5. Writing and publishing
-
-I wanted the blog to be cheap to run and easy to move to another framework later. Mixing the posts with the page design would prevent that, because every post would then depend on this site's code.
+I wanted the blog to be cheap to run and easy to move to another framework later. That only works if my notes don't depend on the code of the site that shows them.
 
 **Separate the writing from the site.**
 
-- **Markdown files** hold my posts, one file each. They work in any editor and keep their history in Git. The trade-off is that there is no visual editor.
-- **Checked post details** catch my mistakes early. Each file starts with a title, description, date and tags, and Astro compares them with a [schema](https://docs.astro.build/en/guides/content-collections/). If I forget the title, the build stops and the post never reaches readers.
-- **Shared layouts** place the header, footer and page head around every post, so I make a design change once and it applies to all of them.
-- **Automatic deploy** builds the site and publishes it to GitHub Pages on every push to the main branch. If the build fails, the version already online stays in place. A typo in the text doesn't fail the build, so I still need to preview the post locally first.
+- **Markdown files** hold my posts, one file each. They work in any editor, and Git keeps their full history.
+- **Checked post details** catch my mistakes early. Each file starts with a title, description, date and tags, and Astro compares them with a [schema](https://docs.astro.build/en/guides/content-collections/). If I forget the title, the build stops and tells me.
+- **Shared layouts** place the header, footer and page head around every post, so I only write the content.
+- **Automatic deploy** builds the site and publishes it to GitHub Pages on every push to the main branch. Publishing a note takes one push, and if a build fails, the version already online stays in place.
 
-### 6. Seeing progress and adding character
+### 2. Finding a post again
 
-A list of posts doesn't show how regularly I write, and it says little about the person behind it.
+When I open a blog or a documentation site, I usually have a topic in mind. A list sorted by date doesn't help with that, because the date says nothing about the topic.
 
-**Reuse the content the site already has.** On the posts page, I count the posts by month from their dates and draw the result with [Chart.js](https://www.chartjs.org/). This needs no tracking or database, but the reader's browser has to download the chart library. On the home page, I show three random quotes from a small file I keep. They are picked during the build, so they change when I publish again, not on every visit.
+**Offer a way in by topic as well as by date.**
+
+- **Search** is the fastest way back to a note when I remember a word from it. A static site has no server to run a query, so I used [Pagefind](https://pagefind.app/), which builds an index at build time and lets the browser search it. It opens in a pop-up from the home page. The setup is in [Adding Pagefind Search to My Astro Blog](/blog/posts/adding-pagefind-search/).
+- **Tags** group the posts by subject. Each tag gets its own page listing its posts.
+- **Post cards** show the title, date, description and tags, which is enough to recognize a post without opening it.
+- **Featured and latest lists** sit on the home page. I pick the featured posts, and the latest ones update by themselves.
+- **Pagination** splits the full list into pages of ten, which keeps each page short.
+
+### 3. Reading comfortably
+
+My notes mix text with code and formulas. Plain Markdown output gives no overview of the page, and it shows a formula as raw symbols.
+
+**Give each type of content its own presentation.**
+
+- **The table of contents** is built from the headings of the post, so it always matches the text. It sits collapsed at the top and lets me jump straight to a section.
+- **Code blocks** use [Expressive Code](https://expressive-code.com/). Astro's built-in highlighter is solid, but I wanted file names, highlighted lines and better terminal output.
+- **Math** is written in LaTeX between dollar signs. [remark-math](https://github.com/remarkjs/remark-math) finds the formulas and [KaTeX](https://katex.org/) renders them during the build, so the browser doesn't need a math script. For example, `$x^2 + y^2 = z^2$` becomes $x^2 + y^2 = z^2$.
+- **The date and source link** show when a note was written and lead to the Markdown files behind it.
+
+The setup for code and math is in [Improving My Blog Interface With Some Cool Markdown Plugins](/blog/posts/plugins-for-blog/).
+
+### 4. Moving around the site
+
+Reading one note often leads to another, and going back through the browser history each time is slow.
+
+**Keep the same navigation on every page.** The header holds the site name, which links to the home page, and the main menu. It stays at the top while the page scrolls, so both are always one click away. On small screens the links move into a menu that opens with a button, which keeps the header clean on a phone. The footer closes the page and holds the RSS link.
+
+### 5. Sharing
+
+The blog is public, so other programs also read it, such as search engines and chat apps. They can't tell from the page design what a page is about.
+
+**Publish the post details in standard formats.**
+
+- **The RSS feed** lists the posts in a file that feed readers check for updates, so anyone can follow the blog without an account or an email address.
+- **The sitemap** lists the site's pages, so search engines can discover all of them.
+- **Link preview tags** hold the title, description and image of a page. Chat apps and social networks can use these [Open Graph](https://ogp.me/) tags to show a preview card when a link is shared.
+- **The canonical link** tells search engines the main address of a page in case it is reachable through several.
+
+### 6. Adding character
+
+The blog is also my own space, and a plain list of posts says little about me or how my writing is going.
+
+**Reuse the content the site already has.** On the posts page, I count the posts by month from their dates and draw the result with [Chart.js](https://www.chartjs.org/), so I can see how regularly I write without any tracking or database. On the home page, I show three random quotes from a small file I keep, and a new set is picked each time the site is built.
