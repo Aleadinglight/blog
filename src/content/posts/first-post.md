@@ -6,7 +6,7 @@ heroImage: '/blog-placeholder-3.jpg'
 tags: ['blog', 'astro']
 ---
 
-When I built this blog, I had two people in mind: the reader, who wants to find a post and read it without friction, and me, who wants to write and publish without touching the site's code every time. These are the components I ended up with, why each one is there, and what went wrong along the way. The site is static and built with [Astro](https://astro.build/), which means every page is generated ahead of time and served as plain files.
+This blog serves two people: the reader, who wants to find a post and read it without friction, and me, who wants to write and publish without touching the site's code every time. I didn't plan its components up front. I added them as I saw fit, and this post records what each one does, why it is there, and what went wrong along the way. The site is static and built with [Astro](https://astro.build/), which means every page is generated ahead of time and served as plain files.
 
 For the reader:
 
@@ -19,8 +19,6 @@ For me as the creator:
 
 5. **Writing and publishing:** Markdown files, checked post details, shared layouts, automatic deploy
 6. **Seeing progress and adding character:** posts-per-month chart, random quotes
-
-If I started again from zero, I would build 5 first, then 2 and 3. Search and tags only become useful once there are more posts than fit on one page.
 
 ## What I built and why
 
@@ -87,5 +85,3 @@ I wanted the blog to be cheap to run and easy to move to another framework later
 A list of posts doesn't show how regularly I write, and it says little about the person behind it.
 
 **Reuse the content the site already has.** On the posts page, I count the posts by month from their dates and draw the result with [Chart.js](https://www.chartjs.org/). This needs no tracking or database, but the reader's browser has to download the chart library. On the home page, I show three random quotes from a small file I keep. They are picked during the build, so they change when I publish again, not on every visit.
-
-These two are optional. The blog works without them, so they can wait until the first five are in place.
