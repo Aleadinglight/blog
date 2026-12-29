@@ -140,6 +140,18 @@ export const createPostStore = (posts: Post[]) =>
   }))
 ```
 
-The first page load isn't faster, but moving between pages can be, because the next page can reuse data that is already in the store. The data can become outdated, so anything that changes often should still be fetched again.
+The first page load isn't faster, but moving between pages can be, because the next page can reuse data that is already in the store.
+
+The stored copy becomes outdated when someone else changes the data, and Zustand has no refresh setting of its own. A data-fetching library such as TanStack Query has one, called [`staleTime`](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults), which sets how long data counts as fresh:
+
+```ts
+useQuery({
+  queryKey: ['posts'],
+  queryFn: fetchPosts,
+  staleTime: 60_000, // fresh for 1 minute
+})
+```
+
+After a minute, the data is fetched again the next time a component that uses it appears or the user returns to the tab. To refresh on a timer instead, set `refetchInterval`. Choose the time by how old the data may be: a post list can wait a few minutes, while a stock count may need seconds. If you use this for server data, let the library hold that data and keep Zustand for state that only exists in the browser, such as filters, so there aren't two copies to keep in sync.
 
 In Next.js, create the store per request, as the [Zustand guide](https://zustand.docs.pmnd.rs/learn/guides/nextjs) shows. A single global store on the server could show one user's data to another.
