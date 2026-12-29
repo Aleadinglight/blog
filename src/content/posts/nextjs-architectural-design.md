@@ -39,9 +39,9 @@ The reasons differ by layer. Some mostly help the engineers, and some change wha
 
 API-first means deciding what the API accepts and returns before building the frontend, which is the pages and buttons the user sees. The web app, a mobile app and a test can then all use the same endpoint, and the frontend can be built against the agreed response.
 
-The weak point is that a route handler is the easiest place to put everything. A rule written inside it can only be reused by sending another HTTP request, so it gets copied instead.
+A common bad design choice is to put everything in the route handler: the request, the business rules and the database queries. Other code can then only reuse a rule by sending an HTTP request to that route, so the rule gets copied instead.
 
-**Keep only HTTP work in the route.** It reads the request, finds the user, calls a service and turns the result into a response.
+**Keep only HTTP work in the route, and move the rest out.** The business rules go to a service and the queries go to a repository, which the next two sections cover. The route is left with four steps: read the request, find the user, call the service and turn the result into a response. The rules can then be reused without going through HTTP.
 
 ```ts
 // app/api/posts/route.ts
