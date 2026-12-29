@@ -152,16 +152,18 @@ export const createPostStore = (posts: Post[]) =>
 
 An added benefit is speed when moving between pages, because the next page can reuse data that is already in the store instead of loading it again. The first page load takes the same time as before.
 
-The stored copy becomes outdated when someone else changes the data, and Zustand has no refresh setting of its own. A data-fetching library such as TanStack Query has one, called [`staleTime`](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults), which sets how long data counts as fresh:
+The stored copy becomes outdated when someone else changes the data, and Zustand has no refresh setting of its own. The store can handle this by remembering when the data was loaded:
 
 ```ts
-useQuery({
-  queryKey: ['posts'],
-  queryFn: fetchPosts,
-  staleTime: 60_000, // fresh for 1 minute
-})
+// added to the store above, which now also takes `get`: (set, get) => ({ ... })
+fetchedAt: Date.now(),
+refreshIfOld: async () => {
+  if (Date.now() - get().fetchedAt < 60_000) return // fresh for 1 minute
+  const posts = await fetchPosts() // GET /api/posts
+  set({ posts, fetchedAt: Date.now() })
+},
 ```
 
-After a minute, the data is fetched again the next time a component that uses it appears or the user returns to the tab. To refresh on a timer instead, set `refetchInterval`. Choose the time by how old the data may be: a post list can wait a few minutes, while a stock count may need seconds. If you use this for server data, let the library hold that data and keep Zustand for state that only exists in the browser, such as filters, so there aren't two copies to keep in sync.
+A page calls `refreshIfOld` in a `useEffect` when it opens. Data younger than a minute is reused, and older data is loaded again. Choose the time by how old the data may be: a post list can wait a few minutes, while a stock count may need seconds.
 
 In Next.js, create the store per request, as the [Zustand guide](https://zustand.docs.pmnd.rs/learn/guides/nextjs) shows. A single global store on the server could show one user's data to another.
