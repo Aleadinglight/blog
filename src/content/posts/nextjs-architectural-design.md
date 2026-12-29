@@ -92,7 +92,7 @@ Services should only run on the server, because code sent to the browser can be 
 
 ### 3. The repository layer
 
-A repository is the only code that talks to the database. Without it, each service writes its own queries, and the names of tables and columns are repeated in all of them. For example, three services might each contain one of these:
+A repository is the only code that talks to the database. Without it, each service writes its own queries to the database. These queries are specific to the type of database and the library used to call it, and they repeat the same table and column names. For example, three services might each contain one of these:
 
 ```ts
 supabase.from('posts').select('id, title')                     // home page
@@ -100,9 +100,15 @@ supabase.from('posts').select('id, title').eq('id', postId)    // post page
 supabase.from('posts').select('title').eq('author_id', userId) // author page
 ```
 
-If the `title` column is renamed to `headline`, all three have to be found and changed, and a missed one fails when a user opens that page.
+All three have to be found and changed when:
 
-**Put the queries behind functions named after what they do.** The services call `postRepository.create()` or `postRepository.list()` instead of writing queries. After a rename, only the repository file changes, because it can keep returning the value as `title`.
+- the app moves to another database or library, because the queries are written differently there
+- the query logic changes, such as hiding deleted posts from every list
+- a column is renamed, such as `title` to `headline`
+
+If one is missed, the page that uses it breaks or shows the wrong data.
+
+**Put the queries behind functions named after what they do.** The services call `postRepository.create()` or `postRepository.list()` instead of writing queries. When the database or a query changes, only the repository changes, as long as its functions keep returning the same data.
 
 ```ts
 // repositories/posts.ts
