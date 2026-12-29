@@ -43,6 +43,8 @@ The setup for code and math is in [Improving My Blog Interface With Some Cool Ma
 
 ### 4. Moving around the site
 
+Someone browsing the blog may need to move fast, so the navigation is the same on every page. I will keep improving this part as I use the blog more.
+
 - **The header** links to the home page and the main menu. It stays at the top while the page scrolls.
 - **The mobile menu** holds the same links behind a button on small screens.
 - **The footer** holds the RSS link.
