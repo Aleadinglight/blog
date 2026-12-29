@@ -24,6 +24,15 @@ Server    1. API route        request and response
 
 Each layer only calls the one below it. The numbers are a good order to build them in, starting from the API. Add a layer when the app has the problem it solves: a small app with few rules can query the database from the route, and state used by one component doesn't need a store.
 
+The reasons differ by layer. Some mostly help the engineers, and some change what users notice:
+
+| Layer | What engineers get | What users can notice |
+|---|---|---|
+| **1. API route** | screens and API can be built separately | the same features on web and mobile |
+| **2. Service** | a rule is changed and tested in one place | the same rule everywhere |
+| **3. Repository** | a slow query is fixed in one place | less data to wait for |
+| **4. Zustand store** | components don't pass shared data around | less reloading when moving between pages |
+
 ## One job for each layer
 
 ### 1. The API route
@@ -57,7 +66,7 @@ export async function POST(request: Request) {
 }
 ```
 
-Server Components already run on the server, so they can call the service directly instead of going through the API.
+The benefit here is mostly for engineers. As long as the response stays the same, the code behind the route can change without breaking the screens. Server Components already run on the server, so they can call the service directly instead of going through the API.
 
 ### 2. The service layer
 
@@ -99,6 +108,8 @@ export const projectRepository = {
 }
 ```
 
+This is also where loading time can improve. `.select('id, name')` returns only the columns the screen needs, so the response is smaller. When a query is slow, it can be measured and fixed here, and every service that uses it gets faster.
+
 Database protections such as row level security stay on, because they still apply if a check in the service is missing. If a repository would only wrap a few simple queries, the service can call the database directly until they start to repeat. [Data Access Patterns](/blog/posts/business-logic-vs-crud/) covers that choice in more detail.
 
 ### 4. The Zustand store
@@ -126,6 +137,14 @@ export const createProjectStore = (projects: Project[]) =>
     },
   }))
 ```
+
+The store doesn't make the first page load faster, because that data still has to come from the server. The difference comes afterwards:
+
+- Moving between pages: when the store is created in a shared layout, its data survives navigation, because [Next.js layouts keep their state](https://nextjs.org/docs/app/getting-started/layouts-and-pages). The next page can show the list immediately instead of fetching it again.
+- Updating the screen: a component [selects the part of the store it needs](https://github.com/pmndrs/zustand#readme) and only re-renders when that part changes. With plain React context, every component that reads the context re-renders when its value changes.
+- After a change: `addProject` adds the new project to the list already on screen, so the list doesn't have to be loaded again.
+
+The cost is that stored data can become outdated when someone else changes it, so data that changes often still needs to be fetched again.
 
 This is a function that creates a store, not a single global store. A global store on the server is shared between requests, so one user's data could reach another user. The [Zustand guide for Next.js](https://zustand.docs.pmnd.rs/learn/guides/nextjs) shows how to create one store per request and pass it down with React context.
 
