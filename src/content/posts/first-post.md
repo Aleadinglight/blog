@@ -13,7 +13,7 @@ I made this blog for myself, as a place to write down what I learn, store it and
 3. **Reading comfortably:** table of contents, code blocks, math, date and source link
 4. **Moving around the site:** header, mobile menu, footer
 5. **Sharing:** RSS feed, sitemap, link previews
-6. **Adding character:** posts-per-month chart, random quotes
+6. **Tracking my work:** posts-per-month chart, plus random quotes
 
 ## What each component does
 
@@ -57,7 +57,9 @@ I share my work to improve my reputation. These components make my posts easier 
 - **The sitemap** lists the site's pages for search engines.
 - **Link previews** use [Open Graph](https://ogp.me/) tags, which give chat apps and social networks the title, description and image of a page.
 
-### 6. Adding character
+### 6. Tracking my work
+
+I added a metric to track my work better, because a number shows how regularly I write.
 
 - **The posts-per-month chart** counts my posts by date and draws the result with [Chart.js](https://www.chartjs.org/).
-- **Random quotes** appear on the home page, three at a time, from a small file I keep. A new set is picked each time the site is built.
+- **Random quotes** are a small extra on the home page, three at a time, from a file I keep. A new set is picked each time the site is built.
