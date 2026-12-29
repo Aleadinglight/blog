@@ -1,6 +1,6 @@
 ---
 title: 'Improve The Database Service Layer And State Management In Your Next.js Application'
-description: 'Give each layer one job: routes handle HTTP, services hold the rules, repositories hold the queries, and a Zustand store holds what the screen shares.'
+description: 'Give each layer one job: routes handle HTTP, services hold the rules, repositories hold the queries, and a Zustand store holds the state that components share.'
 pubDate: 'Jun 19 2024'
 heroImage: '/blog-placeholder-1.jpg'
 tags: ['system-design', 'nextjs', 'database']
@@ -11,7 +11,7 @@ A well-organized Next.js app often ends up with the same few layers: routes, ser
 ```text
 Browser   Component
               ↓
-          4. Zustand store    what the screen shares
+          4. Zustand store    state shared by components
               ↓  HTTP
 Server    1. API route        request and response
               ↓
@@ -28,35 +28,35 @@ The reasons differ by layer. Some mostly help the engineers, and some change wha
 
 | Layer | What engineers get | What users can notice |
 |---|---|---|
-| **1. API route** | screens and API can be built separately | the same features on web and mobile |
+| **1. API route** | frontend and API can be built separately | the same features on web and mobile |
 | **2. Service** | a rule is changed and tested in one place | the same rule everywhere |
-| **3. Repository** | a slow query is fixed in one place | less data to wait for |
+| **3. Repository** | a query is changed in one place | less data to wait for |
 | **4. Zustand store** | components don't pass shared data around | less reloading when moving between pages |
 
 ## One job for each layer
 
 ### 1. The API route
 
-API-first means deciding what the API accepts and returns before building the screens. The web app, a mobile app and a test can then all use the same endpoint, and the screens can be built against the agreed response.
+API-first means deciding what the API accepts and returns before building the frontend, which is the pages and buttons the user sees. The web app, a mobile app and a test can then all use the same endpoint, and the frontend can be built against the agreed response.
 
 The weak point is that a route handler is the easiest place to put everything. A rule written inside it can only be reused by sending another HTTP request, so it gets copied instead.
 
 **Keep only HTTP work in the route.** It reads the request, finds the user, calls a service and turns the result into a response.
 
 ```ts
-// app/api/projects/route.ts
+// app/api/posts/route.ts
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return Response.json({ error: 'Not logged in' }, { status: 401 })
 
-  const { name } = await request.json()
-  if (typeof name !== 'string' || !name.trim()) {
-    return Response.json({ error: 'Name is required' }, { status: 400 })
+  const { title } = await request.json()
+  if (typeof title !== 'string' || !title.trim()) {
+    return Response.json({ error: 'Title is required' }, { status: 400 })
   }
 
   try {
-    const project = await createProject(user, name.trim())
-    return Response.json(project, { status: 201 })
+    const post = await addPost(user, title.trim())
+    return Response.json(post, { status: 201 })
   } catch (error) {
     if (error instanceof ForbiddenError) {
       return Response.json({ error: 'Not allowed' }, { status: 403 })
@@ -66,41 +66,49 @@ export async function POST(request: Request) {
 }
 ```
 
-The benefit here is mostly for engineers. As long as the response stays the same, the code behind the route can change without breaking the screens. Server Components already run on the server, so they can call the service directly instead of going through the API.
+The benefit here is mostly for engineers. The frontend only depends on the response, such as a post with an `id` and a `title`. As long as that stays the same, the code behind the route can be rewritten without changing any page.
 
 ### 2. The service layer
 
-A service is a plain function that holds the business rules, such as who may create a project. Rules get out of sync when they belong to a page or an endpoint, because every new entry point needs its own copy.
+A service is a plain function that holds the business rules, such as "only authors can add a post".
 
-**Write each rule once, away from HTTP.** The service takes normal values and returns normal values, so any route, Server Component or scheduled job can call it, and a test can run it without a web server.
+Suppose posts can be added in two ways, from a form on the website and from a script that imports old posts. If each one has its own copy of the rule, both copies have to be changed together. When editors are later allowed to add posts too, it is easy to update the form and forget the script. The same editor can then add a post in one place and is refused in the other.
+
+**Write each rule once, away from HTTP.** The form's route and the import script both call the same function, so a change to the rule applies to both. A test can also call it without starting a web server.
 
 ```ts
-// services/projects.ts
-import 'server-only'
-
-export async function createProject(user: User, name: string) {
-  if (user.role === 'viewer') throw new ForbiddenError()
-  return projectRepository.create({ name, ownerId: user.id })
+// services/posts.ts
+export async function addPost(user: User, title: string) {
+  if (user.role !== 'author') throw new ForbiddenError()
+  return postRepository.create({ title, authorId: user.id })
 }
 ```
 
-The `server-only` import makes the build fail if a browser component imports this file by mistake. Next.js recommends the same separation for new projects and calls it a [data access layer](https://nextjs.org/docs/app/guides/data-security#data-access-layer).
+Services should only run on the server, because code sent to the browser can be read and changed by the user.
 
 ### 3. The repository layer
 
-A repository is the only place that talks to the database. Without it, table and column names spread through the services, so renaming one column means editing many files.
-
-**Put the queries behind functions named after what they do.** The service asks for a project to be created and doesn't know which table is used.
+A repository is the only code that talks to the database. Without it, each service writes its own queries, and the names of tables and columns are repeated in all of them. For example, three services might each contain one of these:
 
 ```ts
-// repositories/projects.ts
-export const projectRepository = {
-  async create({ name, ownerId }: { name: string; ownerId: string }) {
+supabase.from('posts').select('id, title')                     // home page
+supabase.from('posts').select('id, title').eq('id', postId)    // post page
+supabase.from('posts').select('title').eq('author_id', userId) // author page
+```
+
+If the `title` column is renamed to `headline`, all three have to be found and changed, and a missed one fails when a user opens that page.
+
+**Put the queries behind functions named after what they do.** The services call `postRepository.create()` or `postRepository.list()` instead of writing queries. After a rename, only the repository file changes, because it can keep returning the value as `title`.
+
+```ts
+// repositories/posts.ts
+export const postRepository = {
+  async create({ title, authorId }: { title: string; authorId: string }) {
     const supabase = await createClient()
     const { data, error } = await supabase
-      .from('projects')
-      .insert({ name, owner_id: ownerId })
-      .select('id, name')
+      .from('posts')
+      .insert({ title, author_id: authorId })
+      .select('id, title')
       .single()
     if (error) throw error
     return data
@@ -108,44 +116,30 @@ export const projectRepository = {
 }
 ```
 
-This is also where loading time can improve. `.select('id, name')` returns only the columns the screen needs, so the response is smaller. When a query is slow, it can be measured and fixed here, and every service that uses it gets faster.
+It can also help loading time. `.select('id, title')` returns only the columns the page needs, and a slow query can be fixed here for every service that uses it.
 
-Database protections such as row level security stay on, because they still apply if a check in the service is missing. If a repository would only wrap a few simple queries, the service can call the database directly until they start to repeat. [Data Access Patterns](/blog/posts/business-logic-vs-crud/) covers that choice in more detail.
+Database protections such as row level security stay on, because they still apply if a check in the service is missing. If the app has only a few simple queries, the service can call the database directly until they start to repeat. [Data Access Patterns](/blog/posts/business-logic-vs-crud/) covers that choice in more detail.
 
 ### 4. The Zustand store
 
-Zustand is a small state management library for React. A store holds state outside the component tree, and components subscribe to the parts they need. Without shared state, two components that show the same projects each keep a copy, and updating one leaves the other outdated.
+Zustand is a small state management library for React. Without shared state, a post list and a post counter on the same page can each load their own data, and adding a post updates one but not the other.
 
-**Keep shared screen state in one store, and let it reach data only through the API.** Components call an action, the action calls the route, and every component that reads the list updates.
+**Keep shared data in one store.** Both components read from it, so they always show the same thing.
 
 ```ts
-// stores/projects.ts
+// stores/posts.ts
 import { createStore } from 'zustand/vanilla'
 
-export const createProjectStore = (projects: Project[]) =>
-  createStore<ProjectState>()((set) => ({
-    projects,
-    addProject: async (name) => {
-      const res = await fetch('/api/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name }),
-      })
-      if (!res.ok) throw new Error('Could not create the project')
-      const project = await res.json()
-      set((state) => ({ projects: [...state.projects, project] }))
+export const createPostStore = (posts: Post[]) =>
+  createStore<PostState>()((set) => ({
+    posts,
+    addPost: async (title) => {
+      const post = await sendPost(title) // POST /api/posts
+      set((state) => ({ posts: [...state.posts, post] }))
     },
   }))
 ```
 
-The store doesn't make the first page load faster, because that data still has to come from the server. The difference comes afterwards:
+The first page load isn't faster, but moving between pages can be, because the next page can reuse data that is already in the store. The data can become outdated, so anything that changes often should still be fetched again.
 
-- Moving between pages: when the store is created in a shared layout, its data survives navigation, because [Next.js layouts keep their state](https://nextjs.org/docs/app/getting-started/layouts-and-pages). The next page can show the list immediately instead of fetching it again.
-- Updating the screen: a component [selects the part of the store it needs](https://github.com/pmndrs/zustand#readme) and only re-renders when that part changes. With plain React context, every component that reads the context re-renders when its value changes.
-- After a change: `addProject` adds the new project to the list already on screen, so the list doesn't have to be loaded again.
-
-The cost is that stored data can become outdated when someone else changes it, so data that changes often still needs to be fetched again.
-
-This is a function that creates a store, not a single global store. A global store on the server is shared between requests, so one user's data could reach another user. The [Zustand guide for Next.js](https://zustand.docs.pmnd.rs/learn/guides/nextjs) shows how to create one store per request and pass it down with React context.
-
-The store is only a copy of the data and can be changed by the user, so the real rules stay in the service.
+In Next.js, create the store per request, as the [Zustand guide](https://zustand.docs.pmnd.rs/learn/guides/nextjs) shows. A single global store on the server could show one user's data to another.
