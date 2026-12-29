@@ -51,6 +51,8 @@ Someone browsing the blog may need to move fast, so the navigation is the same o
 
 ### 5. Sharing
 
+I share my work to improve my reputation. These components make my posts easier to find, follow and pass on.
+
 - **The RSS feed** lists the posts in a file that feed readers check for updates.
 - **The sitemap** lists the site's pages for search engines.
 - **Link previews** use [Open Graph](https://ogp.me/) tags, which give chat apps and social networks the title, description and image of a page.
