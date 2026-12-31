@@ -37,13 +37,13 @@ $$
 
 ### 3. Kinetic friction
 
-Kinetic friction opposes the motion of a body that is already sliding. It slows the body but doesn't hold it in place. In this model its size doesn't depend on the push or the speed:
+Kinetic friction opposes the motion of a body that is already sliding. It works against the push but doesn't hold the body in place. Without a push, it slows the body to a stop. In this model its size doesn't depend on the push or the speed:
 
 $$
 f_k = \mu_k N = 0.3 \times 19.6 \approx 5.9 \text{ N}
 $$
 
-**Subtract kinetic friction from the push to get the acceleration.** With the 10 N push:
+**Subtract kinetic friction from the push to get the net force.** Dividing that by the mass gives the acceleration. With the 10 N push:
 
 $$
 a = \frac{10 - 5.9}{2} \approx 2.1 \text{ m/s}^2
