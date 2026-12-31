@@ -5,7 +5,7 @@ pubDate: '2026-12-31'
 tags: ['physics']
 ---
 
-A box on the floor stays still even though gravity pulls on it all the time. It starts to move when someone pushes it. Both facts follow from one idea: what matters is the sum of all the forces, not any single one. This post uses one example, a 2 kg box on a flat floor, pushed sideways with 10 N. Friction is left out to keep the numbers simple.
+A box on the floor stays still even though gravity pulls on it all the time. It starts to move when someone pushes it. Both facts follow from one idea: what matters is the sum of all the forces, not any single one. This post uses one example, a 2 kg box on a flat floor, pushed sideways with 10 N. Friction is left out here and covered in [How does friction work?](/blog/posts/how-does-friction-work/).
 
 ![A 2 kg box on a flat floor. The normal force of 19.6 N points up, the weight of 19.6 N points down, and a push of 10 N points right.](../../data/forces-on-a-box.svg)
 
