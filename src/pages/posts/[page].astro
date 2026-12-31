@@ -25,7 +25,10 @@ type Props = {
   page: Page<CollectionEntry<"posts">>;
 };
 
-const allPosts = await getCollection("posts");
+// Oldest first, so the chart months are in order
+const allPosts = (await getCollection("posts")).sort(
+  (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
+);
 
 const monthCounts = new Map<string, number>();
 allPosts.forEach((post) => {
@@ -64,10 +67,9 @@ const chartData = {
 
 <Base>
   <main class="max-w-4xl mx-auto px-4 py-6">
-    <canvas
-      id="myChart"
-      class="mx-auto max-w-4xl h-100 p-8"
-      data-chartdata={JSON.stringify(chartData)}></canvas>
+    <div class="relative w-full h-64 md:h-96 mb-8">
+      <canvas id="myChart" data-chartdata={JSON.stringify(chartData)}></canvas>
+    </div>
 
     <section>
       <div class="space-y-6 mb-8 max-w-2xl mx-auto">
@@ -129,7 +131,7 @@ const chartData = {
 
       {/* Post count information */}
       <div class="text-center text-gray-600 text-sm">
-        Showing posts {page.start + 1}-{Math.min(page.end, page.total)} of {
+        Showing posts {page.start + 1}-{page.end + 1} of {
           page.total
         }
       </div>
@@ -154,5 +156,6 @@ const chartData = {
         },
       ],
     },
+    options: { maintainAspectRatio: false },
   });
 </script>
