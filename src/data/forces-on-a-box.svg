@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="Helvetica, Arial, sans-serif" font-size="18">
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M0 0 16 7 0 14z" fill="#1f2937"/></marker>
+  </defs>
+  <rect width="640" height="360" fill="#fff"/>
+  <path d="M60 230H580" stroke="#6b7280" stroke-width="3"/>
+  <rect x="260" y="130" width="120" height="100" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="275" y="220" fill="#1e40af">2 kg</text>
+  <g stroke="#1f2937" stroke-width="3" marker-end="url(#a)">
+    <path d="M320 130V32" marker-end="url(#a)"/>
+    <path d="M320 180V278" marker-end="url(#a)"/>
+    <path d="M380 180H430" marker-end="url(#a)"/>
+  </g>
+  <circle cx="320" cy="180" r="4" fill="#1f2937"/>
+  <g fill="#1f2937">
+    <text x="336" y="52">Normal force N = 19.6 N</text>
+    <text x="336" y="274">Weight W = 19.6 N</text>
+    <text x="442" y="186">Push P = 10 N</text>
+  </g>
+</svg>
