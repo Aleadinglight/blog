@@ -27,7 +27,7 @@ Static friction keeps a resting body from starting to slide. It has no fixed siz
 
 ### 2. Maximum static friction
 
-This is the largest value static friction can reach:
+Even smooth surfaces are rough up close, and they hold on to each other at many tiny contact points. Those points can only hold so much. Push harder than that and they give way, so the body starts to slide. The most they can hold is the maximum static friction:
 
 $$
 f_{s,max} = \mu_s N = 0.5 \times 19.6 = 9.8 \text{ N}
