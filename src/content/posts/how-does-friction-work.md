@@ -51,14 +51,3 @@ Pushing harder doesn't change kinetic friction. It depends only on the normal fo
 $$
 f_k = \mu_k N
 $$
-
-## An example with numbers
-
-A 2 kg box is on a flat floor. Let's say $\mu_s = 0.5$ and $\mu_k = 0.3$. You push it with 10 N. Does it move, and how fast does it speed up?
-
-1. **Find the normal force.** The floor holds up the weight of the box: $N = mg = 2 \times 9.8 = 19.6$ N.
-2. **Find the limit.** The maximum static friction is $\mu_s N = 0.5 \times 19.6 = 9.8$ N. Your push of 10 N is larger, so the box slides.
-3. **Find the friction while it slides.** Kinetic friction is $\mu_k N = 0.3 \times 19.6 \approx 5.9$ N.
-4. **Find the acceleration.** The force left over is $10 - 5.9 = 4.1$ N. Divide it by the mass: $a = 4.1 / 2 \approx 2.1$ m/s².
-
-If you push with only 4 N, you are below the limit. Static friction is then also 4 N, and the box stays still.
