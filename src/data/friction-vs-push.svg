@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="Helvetica, Arial, sans-serif" font-size="16">
   <rect width="640" height="360" fill="#fff"/>
-  <path d="M80 94H374M80 172.4H374M374 94V290" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M374 172.4V290" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
   <path d="M80 40V290H560" fill="none" stroke="#6b7280" stroke-width="1.5"/>
   <path d="M80 290 374 94V172.4H545" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
   <circle cx="374" cy="94" r="5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
@@ -8,16 +8,11 @@
     <text x="386" y="90">2. Maximum static friction</text>
     <text x="236" y="236">1. Static friction</text>
     <text x="392" y="160">3. Kinetic friction</text>
-    <text x="80" y="26">Friction force (N)</text>
-    <text x="560" y="334" text-anchor="end">Push (N)</text>
+    <text x="80" y="26">Friction force</text>
+    <text x="560" y="334" text-anchor="end">Push</text>
   </g>
   <g fill="#4b5563" font-size="14">
-    <text x="70" y="99" text-anchor="end">9.8</text>
-    <text x="70" y="177" text-anchor="end">5.9</text>
-    <text x="70" y="295" text-anchor="end">0</text>
-    <text x="80" y="312" text-anchor="middle">0</text>
-    <text x="374" y="312" text-anchor="middle">9.8</text>
-    <text x="227" y="334" text-anchor="middle">box at rest</text>
-    <text x="420" y="334" text-anchor="middle">box sliding</text>
+    <text x="227" y="312" text-anchor="middle">box at rest</text>
+    <text x="455" y="312" text-anchor="middle">box sliding</text>
   </g>
 </svg>
