@@ -17,12 +17,12 @@ Try to push a heavy box across the floor. At first it doesn't move. You push har
 
 ## What happens as you push harder
 
-Friction is a force between two surfaces that touch. It always acts against sliding. Even smooth surfaces are rough up close, so they hold on to each other at many tiny points.
+Friction is a force between two surfaces that touch. It acts along the surface, against sliding.
 
 Two things decide how strong friction can be:
 
 - **How hard the surfaces press together.** This is the normal force, explained in [What is a force?](/blog/posts/what-is-a-force/). A heavier box presses harder on the floor, so there is more friction.
-- **What the surfaces are made of.** Rubber on concrete holds well. Ice holds badly. This is described by a number called the coefficient of friction, written $\mu$.
+- **What the surfaces are made of.** Rubber on concrete has a lot of friction. Ice has very little. This is described by a number called the coefficient of friction, written $\mu$.
 
 ### 1. Static friction
 
@@ -32,9 +32,9 @@ It matches your push. If you push gently, friction pushes back gently. If you pu
 
 ### 2. Maximum static friction
 
-Static friction can't grow forever. The tiny points where the surfaces touch can only hold so much. If you push harder than that, they give way and the box starts to slide.
+Static friction can only grow up to a limit. This limit is called the maximum static friction. If you push harder than the limit, the box starts to slide.
 
-This limit is the maximum static friction. It depends on the normal force $N$ and the coefficient of static friction $\mu_s$:
+The limit depends on the normal force $N$ and the coefficient of static friction $\mu_s$:
 
 $$
 f_{s,max} = \mu_s N
@@ -44,7 +44,7 @@ $$
 
 Kinetic friction acts when the box is already sliding. "Kinetic" means moving.
 
-It pushes against the movement, but it can't hold the box in place. It is usually weaker than the maximum static friction, because moving surfaces have less time to hold on to each other. That is why a box is harder to start than to keep moving.
+It pushes against the movement, but it can't hold the box in place. It is usually weaker than the maximum static friction. That is why a box is harder to start than to keep moving.
 
 Pushing harder doesn't change kinetic friction. It depends only on the normal force $N$ and the coefficient of kinetic friction $\mu_k$:
 
