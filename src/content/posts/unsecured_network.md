@@ -1,9 +1,9 @@
 ---
-title: 'Building my own blog page'
-description: 'Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.'
+title: 'Is it safe to use an unsecured WiFi network?'
+description: 'What HTTPS and a VPN protect on public WiFi, and what to watch out for on a work laptop.'
 pubDate: '2025-06-30'
 heroImage: '/blog-placeholder-1.jpg'
-tags: ['ui-design','framework']
+tags: ['security']
 ---
 
 ### Why does some network says: unsecured network?
