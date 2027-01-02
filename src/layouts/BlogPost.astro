@@ -2,23 +2,27 @@
 import Base from "./Base.astro";
 import { CalendarDays, SquareArrowOutUpRight } from "@lucide/astro";
 import TableOfContents from "../components/TableOfContents.astro";
+import { SITE_REPO, SITE_ROOT } from "../consts";
 // Get props for the blog post
 const {
   title,
   description,
   pubDate,
+  updatedDate,
   heroImage,
   tags,
   headings = [],
+  sourcePath,
 } = Astro.props;
 
 
 // Format dates
-const formattedPubDate = pubDate.toLocaleDateString("en-us", {
-  year: "numeric",
-  month: "long",
-  day: "2-digit",
-});
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-us", {
+    year: "numeric",
+    month: "long",
+    day: "2-digit",
+  });
 ---
 
 <Base title={title} description={description} image={heroImage}>
@@ -28,25 +32,31 @@ const formattedPubDate = pubDate.toLocaleDateString("en-us", {
       <div class="md:col-span-4 py-6">
         <h1 class="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
         <hr class="border-gray-200 mb-4" />
-        <div class="flex items-center text-gray-700 text-lg mb-6">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-gray-700 text-lg mb-6">
+          <CalendarDays stroke-width={2} />
+          <p>
+            Published:{" "}
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          </p>
           {
-            formattedPubDate && (
-              <span class="flex items-center">
-                <CalendarDays stroke-width={2} />
-                <p class="pl-1">
-                  Updated on: {" "}
-                  <time datetime={pubDate.toISOString()}>
-                    {formattedPubDate}
-                  </time>
-                </p>
-                <p class = "px-2"> | </p>
-                <SquareArrowOutUpRight stroke-width={2}/>
-                <a class="pl-1" href = 'https://github.com/Aleadinglight/blog/tree/main/src/content/posts'>
-                  View source
-                </a>
-              </span>
+            updatedDate && (
+              <p>
+                <span aria-hidden="true">| </span>
+                Updated:{" "}
+                <time datetime={updatedDate.toISOString()}>
+                  {formatDate(updatedDate)}
+                </time>
+              </p>
             )
           }
+          <span aria-hidden="true">|</span>
+          <a
+            class="inline-flex items-center gap-1 hover:text-blue-600"
+            href={`${SITE_REPO}/blob/main/${sourcePath}`}
+          >
+            <SquareArrowOutUpRight stroke-width={2} />
+            View source
+          </a>
         </div>
         <hr class="border-gray-200 mb-4" />
         <!-- Mobile TOC - appears after description/tags -->
@@ -74,9 +84,12 @@ const formattedPubDate = pubDate.toLocaleDateString("en-us", {
             tags && tags.length > 0 && (
               <div class="flex flex-wrap gap-2 mb-6">
                 {tags.map((tag: string) => (
-                  <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 font-medium text-gray-600 ring-1 ring-inset ring-blue-700/10">
+                  <a
+                    href={`${SITE_ROOT}tags/${encodeURIComponent(tag)}`}
+                    class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 font-medium text-gray-600 ring-1 ring-inset ring-blue-700/10 transition-colors hover:bg-blue-100 hover:text-blue-600"
+                  >
                     {tag}
-                  </span>
+                  </a>
                 ))}
               </div>
             )

@@ -29,6 +29,7 @@ const { Content, headings } = await render(post);
   heroImage={post.data.heroImage}
   tags={post.data.tags}
   headings={headings}
+  sourcePath={post.filePath}
 >
   <Content />
 </BlogPost>
