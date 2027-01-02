@@ -4,7 +4,6 @@ import { getCollection } from "astro:content";
 
 // Explicitly type the collection result
 const quotesCollection = await getCollection("quotes");
-console.log(quotesCollection[0].data);
 
 type Quote = {
   text: string;
@@ -39,12 +38,18 @@ const randomQuotes = getRandomItems(quotes, 3);
             class={`mt-${index === 0 ? "4" : "6"} border-l-2 border-gray-200 pl-4 my-4`}
           >
             <blockquote>
-              <a
-                target="_blank"
-                class="hover:text-blue-800 hover:underline text-gray-600 italic leading-relaxed"
-              >
-                "{quote.text}"
-              </a>
+              {quote.url ? (
+                <a
+                  href={quote.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-blue-800 hover:underline text-gray-600 italic leading-relaxed"
+                >
+                  "{quote.text}"
+                </a>
+              ) : (
+                <p class="text-gray-600 italic leading-relaxed">"{quote.text}"</p>
+              )}
               <footer class="text-sm text-gray-500 mt-1">
                 - {quote.source}
               </footer>
