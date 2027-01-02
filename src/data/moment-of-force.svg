@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Helvetica, Arial, sans-serif" font-size="18">
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M0 0 16 7 0 14z" fill="#1f2937"/></marker>
+    <marker id="b" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0 0 16 7 0 14z" fill="#2563eb"/></marker>
+  </defs>
+  <rect width="640" height="380" fill="#fff"/>
+  <path d="M140 190H440" stroke="#93c5fd" stroke-width="12" stroke-linecap="round"/>
+  <path d="M440 190 290 368.8" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M140 190 316.1 337.7" stroke="#dc2626" stroke-width="3"/>
+  <path d="M305.4 328.7 314.4 318 325.1 327" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <path d="M395 190A45 45 0 0 0 411.1 224.5" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <path d="M440 190 523.6 90.4" stroke="#1f2937" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M174.5 161.1A45 45 0 0 0 101 167.5" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#b)"/>
+  <circle cx="140" cy="190" r="6" fill="#1f2937"/>
+  <circle cx="440" cy="190" r="4" fill="#1f2937"/>
+  <g fill="#1f2937">
+    <text x="112" y="222">A</text>
+    <text x="290" y="174">r</text>
+    <text x="374" y="222">θ</text>
+    <text x="532" y="88">Force F</text>
+    <text x="352" y="322" fill="#4b5563">Line of action</text>
+    <text x="206" y="284" fill="#b91c1c">d</text>
+    <text x="50" y="122" fill="#1e40af">Counter-clockwise: positive</text>
+  </g>
+</svg>
