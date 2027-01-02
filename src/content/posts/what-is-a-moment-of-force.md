@@ -1,81 +1,67 @@
 ---
 title: 'What is a moment of force?'
-description: 'A moment of force, or torque, measures how strongly a force turns a body: the force times its perpendicular distance from the axis.'
+description: 'A moment of force, or torque, tells you how strongly a force turns an object. It grows with the force and with the distance from the turning point.'
 pubDate: '2027-01-02'
 tags: ['physics']
 ---
 
-The word "moment" comes from the Latin [*momentum*](https://en.wiktionary.org/wiki/momentum), which meant movement. It also came to mean a short time, and weight or influence. The short time became the everyday "moment", while in physics a moment is the turning effect of a force. Vietnamese keeps the two apart: "khoảnh khắc" is a short time, and "mô-men" is the turning effect. You can feel the physics meaning on a seesaw, where the same person has more turning effect when they sit further from the centre.
+Push a door near its handle, and it opens easily. Push it close to the hinges, and it is much harder to open. The door is the same, but your push has a weaker turning effect near the hinges. In physics, this turning effect is called the moment of a force, or torque.
 
-![A bar that can turn about point A. A force F acts at the far end of the bar, at an angle θ to it. The line of action of the force is extended with a dashed line. The distance d runs from A to that line and meets it at a right angle.](../../data/moment-of-force.svg)
-
-| | What it is | Formula |
-|---|---|---|
-| **1. Torque** | the turning effect of a force about an axis | $M = Fd$ |
-| **2. Perpendicular distance** | the distance from the axis to the line of action | $d = r\sin\theta$ |
-| **3. Equilibrium** | the forces cancel, and so do the torques | $\sum \vec F = 0$ and $\sum M = 0$ |
+"Moment" may seem like a strange name, because in daily life it means a short time. The word comes from the Latin [*momentum*](https://en.wiktionary.org/wiki/momentum), which first meant "movement". It later took on several meanings, including a short time. Physics uses it for how well a force can turn something. Vietnamese has two separate words: "khoảnh khắc" for the short time, and "mô-men" for the turning effect.
 
 ## Torque and equilibrium conditions
 
-"Moment of force" and "torque" mean the same thing in this post. Forces are explained in [What is a force?](/blog/posts/what-is-a-force/).
+### Torque is a turning effect
 
-### 1. Torque
+A [force](/blog/posts/what-is-a-force/) is a push or a pull. Torque tells you how strongly that push or pull turns an object around a point, such as the hinges of a door.
 
-Torque measures how strongly a force turns a body about an axis. It is not a force itself. For a force $F$ and an axis $A$:
+Two things make the torque bigger:
+
+- **A stronger force.** Pushing harder turns the door more easily.
+- **A longer distance from the turning point.** This is why door handles are placed far from the hinges.
+
+As a formula, torque $M$ is the force $F$ times the distance $d$:
 
 $$
 M = Fd
 $$
 
-Here $d$ is the perpendicular distance from the axis to the line of action of the force. The unit is the newton metre (N·m).
+An object can turn in two directions. By convention, counter-clockwise torque is positive and clockwise torque is negative.
 
-A larger force gives more torque, and so does a larger distance. This is why a door is easier to open when you push far from the hinges.
+### The direction of the force matters
 
-Torque also has a sign, because a body can turn two ways. In this post, counter-clockwise is positive and clockwise is negative.
+Now push on the edge of the door, straight towards the hinges. The door doesn't turn, however hard you push. A force turns an object best when it pushes at a right angle to it. When the force is tilted, only part of it helps to turn the object.
 
-### 2. Perpendicular distance
+The distance $d$ takes care of this. It is not always the distance to the place where you push. It is the shortest distance from the turning point to the line that the force acts along. This line is called the line of action.
 
-The line of action is the straight line that the force acts along. In the figure, the dashed line extends it past the bar.
+![A bar that can turn about point A. A force F acts at the far end of the bar, at an angle θ to it. The line of action of the force is extended with a dashed line. The distance d runs from A to that line and meets it at a right angle.](../../data/moment-of-force.svg)
 
-The distance $d$ must meet this line at a right angle. When the force is at an angle to the bar, $d$ is shorter than the bar, so the length of the bar can't be used directly.
+In the figure, the bar turns around point $A$. The dashed line extends the line of action, and the red line is $d$. The red line meets the dashed line at a right angle, and it is shorter than the bar.
 
-**Use trigonometry to find the distance.** Let $r$ be the distance from the axis to the point where the force acts, and $\theta$ the angle between the bar and the line of action. In the figure, $r$, $d$ and the dashed line form a right triangle, so:
+If you know the length $r$ from $A$ to the force, and the angle $\theta$ between the bar and the line of action, you can calculate $d$:
 
 $$
 d = r\sin\theta
 $$
 
-The torque is then:
+### When an object is in equilibrium
 
-$$
-M = Fr\sin\theta
-$$
+Equilibrium means that everything acting on an object cancels out. An object that is at rest then stays at rest.
 
-There are two special cases:
+Here we look at a rigid body, which is an object that keeps its shape when forces act on it. It can move in two ways: it can move from one place to another, and it can turn. So two things must cancel out.
 
-- **The force is perpendicular to the bar.** Then $\sin 90^\circ = 1$ and $d = r$, which gives the largest torque.
-- **The force points along the bar.** Then $\sin 0^\circ = 0$ and $d = 0$. The line of action passes through the axis, so the force doesn't turn the bar.
-
-### 3. Equilibrium of a rigid body
-
-A body is called rigid if its shape does not change when forces act on it. Real bodies always bend a little, but often so little that it can be ignored.
-
-A rigid body can move in two ways: it can move from place to place, and it can rotate. Each needs its own condition.
-
-The body has no acceleration if the total force on it is zero:
+**The forces must cancel.** Then the object doesn't start to move away:
 
 $$
 \sum \vec F = 0
 $$
 
-Its rotation does not speed up or slow down if the torques about any point cancel each other:
+**The torques must cancel.** Then the object doesn't start to turn. This must be true around any point you choose:
 
 $$
 \sum M = 0
 $$
 
-These two equations are the equilibrium conditions of a rigid body. A body at rest stays at rest when both are true.
+The symbol $\sum$ means "add them all up".
 
-**Check both conditions, because one does not guarantee the other.** Imagine turning a steering wheel with one hand pushing up and the other pulling down equally hard. The total force is zero, but both hands turn the wheel the same way, so the torques add up and it starts to rotate.
-
-When the total force is zero, the total torque is the same about every point. It is then enough to check the torque about one point, so choose one that many forces pass through. Those forces have $d = 0$ and drop out of the equation.
+Both are needed. Imagine a steering wheel with your right hand pushing up and your left hand pulling down equally hard. The two forces cancel, so the wheel doesn't move away. But both hands turn it the same way, so the torques don't cancel and the wheel turns.
